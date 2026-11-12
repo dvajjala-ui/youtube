@@ -1,0 +1,3 @@
+# Keep copied source bytes and preservation hashes stable across checkouts.
+* text eol=lf
+sources/** -text
