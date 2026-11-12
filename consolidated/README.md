@@ -9,6 +9,7 @@ This collection brings the material together for reading and comparison. Origina
 | File | Purpose |
 |---|---|
 | [Approaches](approaches.md) | Parallel production routes, content formats and unresolved choices |
+| [Ratings and recommended workflow](findings-2026-11-12.md) | Subsequent evaluation, preferred hybrid approach, evidence limits and comparison experiment |
 | [Version catalogue](version-catalogue.md) | Planning families, episode content and separate video variants |
 | [Complete combined book](all-plans-and-content.md) | Full current source text, including archived plans and supporting content |
 | [Idea index](idea-index.md) | Browse every source document's section headings |
