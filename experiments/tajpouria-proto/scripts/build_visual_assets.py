@@ -1,16 +1,15 @@
+import argparse
 import os
+from pathlib import Path
+
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
-ART = r"C:\Users\dwarkesh.vajjala\.gemini\antigravity\brain\948ee33c-2e1a-47b3-b969-7d3effee7667"
-ROOT = r"F:\dwarkesh\you\tajpouria-proto"
+ROOT = Path(__file__).resolve().parents[1]
 SPRITES = os.path.join(ROOT, "public", "sprites")
 BG_DIR = os.path.join(ROOT, "public", "bg")
-DBG = os.path.join(ART, "scratch", "asset_debug")
-os.makedirs(SPRITES, exist_ok=True)
-os.makedirs(BG_DIR, exist_ok=True)
-os.makedirs(DBG, exist_ok=True)
+DBG = ROOT / "out" / "asset_debug"
 
 SKIN_RGB = (206, 213, 222, 255)
 INK_RGB = (15, 16, 20, 255)
@@ -172,9 +171,9 @@ def build_textured_backgrounds():
     Image.fromarray(arr).save(os.path.join(BG_DIR, "bg_desk.png"))
 
 
-def build_portraits():
+def build_portraits(alex_path: Path):
     # Grayscale editorial corporate portrait for Alex (He Hacked His Own Company idiom)
-    alex = Image.open(os.path.join(ART, "portrait_alex_1796977069414.jpg")).convert("L").convert("RGB")
+    alex = Image.open(alex_path).convert("L").convert("RGB")
     alex = ImageEnhance.Contrast(alex).enhance(1.15)
     alex.save(os.path.join(SPRITES, "portrait_alex_bw.png"))
 
@@ -187,18 +186,30 @@ def build_portraits():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Build the prototype sprite and background assets.")
+    parser.add_argument("--sleeping", type=Path, required=True, help="Green-screen sleeping pose image.")
+    parser.add_argument("--thinking", type=Path, required=True, help="Green-screen thinking pose image.")
+    parser.add_argument("--alex", type=Path, required=True, help="Source portrait for Alex.")
+    args = parser.parse_args()
+    for source in (args.sleeping, args.thinking, args.alex):
+        if not source.is_file():
+            parser.error(f"Image does not exist: {source}")
+
+    os.makedirs(SPRITES, exist_ok=True)
+    os.makedirs(BG_DIR, exist_ok=True)
+    DBG.mkdir(parents=True, exist_ok=True)
     sleep_im = chroma_key_green(
-        os.path.join(ART, "pose_sleeping_1796977020330.jpg"),
+        str(args.sleeping),
         os.path.join(SPRITES, "pose_sleeping.png"),
     )
     think_im = chroma_key_green(
-        os.path.join(ART, "pose_desk_thinking_1796977050639.jpg"),
+        str(args.thinking),
         os.path.join(SPRITES, "pose_thinking.png"),
     )
     build_mouth_sprites(think_im)
     build_derived_poses(think_im)
     build_textured_backgrounds()
-    build_portraits()
+    build_portraits(args.alex)
 
     # Build a 2x2 verification composite to inspect visually
     bg_bed = Image.open(os.path.join(BG_DIR, "bg_bedroom.png")).convert("RGBA")
@@ -219,5 +230,5 @@ if __name__ == "__main__":
     sheet.paste(p2.convert("RGB").resize((640, 360)), (640, 0))
     sheet.paste(p3.convert("RGB").resize((640, 360)), (0, 360))
     sheet.paste(p4.convert("RGB").resize((640, 360)), (640, 360))
-    sheet.save(os.path.join(DBG, "verify_composites.jpg"), quality=92)
+    sheet.save(DBG / "verify_composites.jpg", quality=92)
     print("Built all sprites, mouths, backgrounds, and verify_composites.jpg")

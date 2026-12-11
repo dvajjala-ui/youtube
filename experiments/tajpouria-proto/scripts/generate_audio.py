@@ -3,11 +3,13 @@ import json
 import os
 import subprocess
 import wave
+from pathlib import Path
+
 import edge_tts
 import numpy as np
 
-ROOT = r"F:\dwarkesh\you\tajpouria-proto"
-FFMPEG = r"C:\Users\dwarkesh.vajjala\.gemini\antigravity\brain\948ee33c-2e1a-47b3-b969-7d3effee7667\scratch\bin\ffmpeg.exe"
+ROOT = Path(__file__).resolve().parents[1]
+FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 AUDIO_DIR = os.path.join(ROOT, "public", "audio")
 HUMAN_DIR = os.path.join(ROOT, "public", "human_narrator")
 SFX_DIR = os.path.join(ROOT, "public", "sfx")
