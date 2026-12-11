@@ -1,0 +1,18 @@
+export const THEME = {
+  bg: "#000000",
+  surface: "#111113",
+  surfaceElevated: "#18181b",
+  surfaceCard: "#141417",
+  border: "#2a2a2e",
+  borderLight: "#3f3f46",
+  text: "#f4f4f5",
+  muted: "#8c8c96",
+  green: "#22c55e",
+  greenSoft: "rgba(34, 197, 94, 0.16)",
+  red: "#ef4444",
+  redSoft: "rgba(239, 68, 68, 0.18)",
+  amber: "#f59e0b",
+  cyan: "#38bdf8",
+  fontSans: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  fontMono: "'JetBrains Mono', Consolas, 'Courier New', monospace",
+} as const;

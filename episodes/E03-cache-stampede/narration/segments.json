@@ -1,0 +1,35 @@
+{
+  "title": "Cache Stampede At Midnight",
+  "topic": "TTL expiry herd, jitter, and single-flight coalescing",
+  "format": "landscape_1080p",
+  "fps": 30,
+  "language": "en",
+  "speed": 1.0,
+  "segments": [
+    {
+      "id": "hook",
+      "pauseMs": 280,
+      "text": "Midnight. Zero zero, zero zero. One Redis key expires, and ten thousand requests slam Postgres at once."
+    },
+    {
+      "id": "normal",
+      "pauseMs": 240,
+      "text": "All night, one hot key served the home feed in two milliseconds. Postgres sat idle at four percent CPU."
+    },
+    {
+      "id": "stampede",
+      "pauseMs": 320,
+      "text": "Then the sixty second timer hit zero. Before the cache could refill, a thousand workers missed together, and every single one queried the database."
+    },
+    {
+      "id": "fix",
+      "pauseMs": 280,
+      "text": "Two lines stop the stampede. Add random jitter so keys never expire together, and coalesce concurrent misses with single flight so only one worker hits Postgres."
+    },
+    {
+      "id": "payoff",
+      "pauseMs": 220,
+      "text": "One database query. Ninety nine percent cache hits. Jitter your timers. Coalesce your misses."
+    }
+  ]
+}
