@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { THEME } from "../theme";
 import { Cursor, ZoomCamera } from "./ZoomCamera";
 
@@ -15,281 +15,259 @@ const getMouthState = (frame: number, isSpeaking: boolean): MouthState => {
 };
 
 export const CutoutEngineer: React.FC<{
-  pose: "sleeping" | "startled" | "desk" | "panicked";
+  pose: "sleeping" | "startled" | "thinking" | "crying";
+  room?: "bedroom" | "desk";
   isSpeaking?: boolean;
   caption?: string;
-}> = ({ pose, isSpeaking = false, caption }) => {
+}> = ({ pose, room = "desk", isSpeaking = false, caption }) => {
   const frame = useCurrentFrame();
-  const mouth = getMouthState(frame, isSpeaking);
-  const pushIn = interpolate(frame, [0, 150], [1, 1.07], { extrapolateRight: "clamp" });
+  const mouth = getMouthState(frame, isSpeaking && pose !== "sleeping");
+  const pushIn = interpolate(frame, [0, 240], [1.0, 1.07], { extrapolateRight: "clamp" });
+  const bgDrift = interpolate(frame, [0, 240], [1.03, 1.0], { extrapolateRight: "clamp" });
+  const bobY = isSpeaking ? Math.sin(frame * 0.45) * 3 : Math.sin(frame * 0.08) * 1.5;
 
-  // Subtle breathing / head bob when speaking
-  const bobY = isSpeaking ? Math.sin(frame * 0.45) * 2.5 : Math.sin(frame * 0.08) * 1.2;
-  const isSleeping = pose === "sleeping";
-  const isPanicked = pose === "panicked";
-  const isStartled = pose === "startled";
+  const spriteFile =
+    pose === "sleeping"
+      ? "sprites/pose_sleeping.png"
+      : pose === "startled"
+      ? "sprites/pose_startled.png"
+      : pose === "crying"
+      ? "sprites/pose_crying.png"
+      : "sprites/pose_thinking.png";
+
+  const bgFile = room === "bedroom" ? "bg/bg_bedroom.png" : "bg/bg_desk.png";
 
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
-        backgroundColor: isSleeping ? "#070b18" : "#000000",
+        backgroundColor: "#000000",
         position: "relative",
         overflow: "hidden",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
       }}
     >
-      {/* Ambient radial lighting + soft bedroom/monitor glow */}
+      {/* Textured Blurred Photographic/Painterly Room Background */}
+      <Img
+        src={staticFile(bgFile)}
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          transform: `scale(${bgDrift})`,
+        }}
+      />
+
+      {/* Ambient state glow (cold blue in bedroom / urgent red rim in panic) */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: isSleeping
-            ? "radial-gradient(circle at 35% 45%, rgba(56, 189, 248, 0.14), rgba(0,0,0,0.92) 70%)"
-            : isPanicked
-            ? "radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.18), rgba(0,0,0,0.95) 68%)"
-            : "radial-gradient(circle at 48% 48%, rgba(148, 163, 184, 0.14), rgba(0,0,0,0.94) 68%)",
+          background:
+            pose === "crying"
+              ? "radial-gradient(circle at 46% 52%, rgba(239, 68, 68, 0.24), rgba(0, 0, 0, 0.55) 72%)"
+              : pose === "startled"
+              ? "radial-gradient(circle at 38% 50%, rgba(56, 189, 248, 0.20), rgba(0, 0, 0, 0.50) 72%)"
+              : "radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.58) 76%)",
         }}
       />
 
-      {/* Character + Desk or Bed scene */}
+      {/* Transparent PNG Sprite + Aligned Lip-Sync Mouth Overlay */}
       <div
         style={{
+          position: "absolute",
+          inset: 0,
           transform: `scale(${pushIn}) translateY(${bobY}px)`,
-          width: 900,
-          height: 540,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          position: "relative",
+          transformOrigin: "center bottom",
         }}
       >
-        <svg width="860" height="520" viewBox="0 0 860 520">
-          {isSleeping ? (
-            /* Pillow + nightstand + glowing 02:47 phone */
-            <g>
-              <rect x="60" y="250" width="520" height="210" rx="34" fill="#1e2436" stroke="#334155" strokeWidth="3" />
-              <rect x="540" y="340" width="220" height="140" rx="14" fill="#111827" stroke="#334155" strokeWidth="2.5" />
-              <rect x="580" y="352" width="130" height="68" rx="10" fill="#05070e" stroke="#94a3b8" strokeWidth="2" />
-              <text x="645" y="394" textAnchor="middle" fill="#e2e8f0" fontSize="26" fontFamily={THEME.fontMono} fontWeight="600">
-                02:47
-              </text>
-            </g>
-          ) : (
-            /* Simple perspective desk + laptop (pure black void behind) */
-            <g>
-              <polygon points="80,410 720,360 820,515 20,515" fill="#2c221b" stroke="#0b0b0c" strokeWidth="3" />
-              {/* Laptop */}
-              <polygon points="210,275 430,245 455,370 235,405" fill="#18181b" stroke="#3f3f46" strokeWidth="3" />
-              <polygon points="235,405 455,370 535,392 315,432" fill="#27272a" stroke="#3f3f46" strokeWidth="2.5" />
-              {/* Screen glow onto desk */}
-              <ellipse cx="385" cy="395" rx="90" ry="20" fill={isPanicked ? "rgba(239,68,68,0.22)" : "rgba(56,189,248,0.16)"} />
-            </g>
-          )}
-
-          {/* Wojak-idiom 2D cutout engineer */}
-          <g transform={isSleeping ? "translate(230, 125) rotate(-14)" : "translate(490, 95)"}>
-            {/* Hoodie / shoulders */}
-            <path
-              d="M 15 225 C 25 160, 175 160, 195 235 L 205 295 L 5 295 Z"
-              fill={isSleeping ? "#334155" : "#27272a"}
-              stroke="#09090b"
-              strokeWidth="4"
-            />
-            {/* Bald head contour */}
-            <path
-              d="M 48 145 C 38 75, 58 20, 112 20 C 166 20, 182 70, 172 135 C 166 168, 140 184, 108 184 C 74 184, 52 168, 48 145 Z"
-              fill="#b8bcc4"
-              stroke="#09090b"
-              strokeWidth="4"
-            />
-            {/* Forehead stress lines */}
-            <path d="M 85 48 Q 112 43 138 50" fill="none" stroke="#4b5563" strokeWidth="2.2" strokeLinecap="round" />
-            <path d="M 90 58 Q 112 54 132 59" fill="none" stroke="#4b5563" strokeWidth="1.8" strokeLinecap="round" />
-
-            {/* Eyes */}
-            {isSleeping ? (
-              <g stroke="#09090b" strokeWidth="3.2" fill="none" strokeLinecap="round">
-                <path d="M 76 94 Q 88 100 100 94" />
-                <path d="M 122 94 Q 134 100 146 94" />
-              </g>
-            ) : (
-              <g>
-                {/* Eyebags */}
-                <path d="M 73 108 Q 88 115 102 108" fill="none" stroke="#64748b" strokeWidth="2.2" />
-                <path d="M 120 108 Q 135 115 149 108" fill="none" stroke="#64748b" strokeWidth="2.2" />
-                {/* Sclera (bloodshot if startled/panicked) */}
-                <ellipse cx="88" cy="94" rx="13" ry={isStartled || isPanicked ? 10 : 8} fill="#f8fafc" stroke="#09090b" strokeWidth="3" />
-                <ellipse cx="135" cy="94" rx="13" ry={isStartled || isPanicked ? 10 : 8} fill="#f8fafc" stroke="#09090b" strokeWidth="3" />
-                {(isStartled || isPanicked) && (
-                  <>
-                    <path d="M 78 94 L 83 92 M 94 96 L 99 94" stroke="#ef4444" strokeWidth="1.8" />
-                    <path d="M 125 94 L 130 92 M 141 96 L 146 94" stroke="#ef4444" strokeWidth="1.8" />
-                  </>
-                )}
-                {/* Pupils */}
-                <circle cx="88" cy="94" r={isPanicked ? 3.5 : 4.5} fill="#09090b" />
-                <circle cx="135" cy="94" r={isPanicked ? 3.5 : 4.5} fill="#09090b" />
-                {/* Furrowed brows */}
-                <path d="M 72 78 L 101 84" stroke="#09090b" strokeWidth="3.5" strokeLinecap="round" />
-                <path d="M 149 78 L 121 84" stroke="#09090b" strokeWidth="3.5" strokeLinecap="round" />
-              </g>
-            )}
-
-            {/* Nose */}
-            <path d="M 111 98 L 106 120 L 116 122" fill="none" stroke="#09090b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-
-            {/* Discrete 3-state mouth swap */}
-            {mouth === "closed" && (
-              <path
-                d={isPanicked ? "M 88 152 Q 112 142 136 152" : "M 92 148 Q 112 146 132 148"}
-                fill="none"
-                stroke="#09090b"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-            )}
-            {mouth === "mid" && (
-              <ellipse cx="112" cy="148" rx="14" ry="7" fill="#18181b" stroke="#09090b" strokeWidth="3" />
-            )}
-            {mouth === "open" && (
-              <g>
-                <ellipse cx="112" cy="149" rx="17" ry="12" fill="#18181b" stroke="#09090b" strokeWidth="3" />
-                <rect x="99" y="140" width="26" height="5" rx="2" fill="#f8fafc" />
-              </g>
-            )}
-
-            {/* Tears if panicked */}
-            {isPanicked && (
-              <g fill="#60a5fa" opacity="0.85">
-                <path d="M 78 106 Q 74 125 79 138 Q 84 125 78 106 Z" />
-                <path d="M 144 106 Q 140 125 145 138 Q 150 125 144 106 Z" />
-              </g>
-            )}
-
-            {/* Hand pose swap */}
-            {pose === "startled" && (
-              <g transform="translate(-40, 140)">
-                <rect x="0" y="0" width="44" height="68" rx="10" fill="#0f172a" stroke="#94a3b8" strokeWidth="2.5" />
-                <rect x="5" y="7" width="34" height="54" rx="5" fill="#1e293b" />
-                <circle cx="22" cy="34" r="6" fill="#ef4444" />
-              </g>
-            )}
-          </g>
-        </svg>
-
-        {caption && (
-          <div
+        <Img
+          src={staticFile(spriteFile)}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+        />
+        {pose !== "sleeping" && isSpeaking && (
+          <Img
+            src={staticFile(`sprites/mouth_${mouth}.png`)}
             style={{
               position: "absolute",
-              bottom: 18,
-              padding: "8px 18px",
-              borderRadius: 10,
-              backgroundColor: "rgba(0,0,0,0.75)",
-              border: `1px solid ${THEME.border}`,
-              color: THEME.text,
-              fontFamily: THEME.fontSans,
-              fontSize: 20,
-              fontWeight: 600,
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
             }}
-          >
-            {caption}
-          </div>
+          />
         )}
       </div>
 
-      {/* Subtle dark vignette */}
+      {/* Bedroom digital clock prop when sleeping */}
+      {pose === "sleeping" && (
+        <div
+          style={{
+            position: "absolute",
+            right: 88,
+            bottom: 84,
+            padding: "10px 20px",
+            borderRadius: 12,
+            backgroundColor: "rgba(6, 10, 20, 0.92)",
+            border: "1.5px solid rgba(148, 163, 184, 0.45)",
+            fontFamily: THEME.fontMono,
+            fontSize: 30,
+            fontWeight: 700,
+            color: "#e2e8f0",
+            boxShadow: "0 0 28px rgba(56, 189, 248, 0.28)",
+          }}
+        >
+          02:47
+        </div>
+      )}
+
+      {caption && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 24,
+            left: "50%",
+            transform: "translateX(-50%)",
+            padding: "8px 18px",
+            borderRadius: 10,
+            backgroundColor: "rgba(0,0,0,0.78)",
+            border: `1px solid ${THEME.border}`,
+            color: THEME.text,
+            fontFamily: THEME.fontSans,
+            fontSize: 20,
+            fontWeight: 600,
+          }}
+        >
+          {caption}
+        </div>
+      )}
+
+      {/* Subtle dark edge vignette */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           pointerEvents: "none",
-          boxShadow: "inset 0 0 140px rgba(0,0,0,0.88)",
+          boxShadow: "inset 0 0 130px rgba(0, 0, 0, 0.85)",
         }}
       />
     </div>
   );
 };
 
-/* Google Meet Corporate Portrait + 2D Face-Mask Call + Zoomer Screen Share */
+/* Google Meet Call: Photorealistic Portrait w/ 2D · _ · Mask + False Lead Option Board + Zoomer Diff */
 export const MeetCallScene: React.FC<{
   speakingId: "alex" | "dev" | "none";
-  showScreenShare: boolean;
-}> = ({ speakingId, showScreenShare }) => {
+  stage: "grid" | "false_lead" | "confession";
+  stageStartFrame: number;
+}> = ({ speakingId, stage, stageStartFrame }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const localFrame = Math.max(0, frame - stageStartFrame);
 
-  const participants = [
-    { id: "you", name: "You", role: "On-Call", shirt: "#1e293b", hair: "#27272a", redTint: false },
-    { id: "alex", name: "Alex", role: "Staff SRE", shirt: "#334155", hair: "#18181b", redTint: false },
-    { id: "dev", name: "Dev", role: "Backend", shirt: "#3f3f46", hair: "#27272a", redTint: true },
-  ] as const;
+  const mouth = (id: string) => getMouthState(frame, speakingId === id);
 
-  const shareSpring = spring({
-    frame: showScreenShare ? frame - 165 : 0,
-    fps,
-    config: { damping: 18, stiffness: 130 },
-  });
-
-  const isSpeaking = (id: string) => speakingId === id;
-  const mouth = (id: string) => getMouthState(frame, isSpeaking(id));
-
-  const renderAvatarTile = (p: (typeof participants)[number], compact = false) => {
-    const active = isSpeaking(p.id);
-    const tintRed = p.redTint && active;
-    const m = mouth(p.id);
+  const renderTile = (id: "you" | "alex" | "dev", name: string, compact = false) => {
+    const active = speakingId === id;
+    const guiltyRed = id === "dev" && stage === "confession";
+    const m = mouth(id);
 
     return (
       <div
-        key={p.id}
+        key={id}
         style={{
           flex: 1,
           height: compact ? 235 : "100%",
           borderRadius: 14,
-          backgroundColor: tintRed ? "#2a0d0f" : "#18181b",
-          border: `2.5px solid ${
-            active ? (tintRed ? THEME.red : THEME.cyan) : THEME.border
-          }`,
+          backgroundColor: guiltyRed ? "#2a090c" : "#121215",
+          border: `2.5px solid ${active ? (guiltyRed ? THEME.red : THEME.cyan) : THEME.border}`,
           position: "relative",
           overflow: "hidden",
           display: "flex",
-          alignItems: "flex-end",
+          alignItems: "center",
           justifyContent: "center",
         }}
       >
-        {/* Office/blurred grayscale backdrop */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background: tintRed
-              ? "radial-gradient(circle at 50% 40%, rgba(239,68,68,0.28), #140809 75%)"
-              : "radial-gradient(circle at 50% 35%, rgba(161,161,170,0.16), #121215 75%)",
-          }}
-        />
+        {id === "alex" ? (
+          /* Photorealistic AI corporate portrait desaturated + 2D · _ · face mask (He Hacked His Own Company idiom) */
+          <div
+            style={{
+              position: "relative",
+              width: compact ? 240 : 350,
+              height: compact ? 240 : 350,
+            }}
+          >
+            <Img
+              src={staticFile("sprites/portrait_alex_bw.png")}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                borderRadius: 8,
+                filter: "contrast(1.08) brightness(0.95)",
+              }}
+            />
+            {/* Exact aligned 2D · _ · face mask overlay matching portrait_alex landmark coords */}
+            <svg
+              viewBox="0 0 1024 1024"
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+            >
+              {/* Subtle pale skin mask over eyes & mouth so 2D dots pop cleanly */}
+              <ellipse cx="432" cy="376" rx="48" ry="26" fill="#d4d4d8" opacity="0.92" />
+              <ellipse cx="584" cy="376" rx="48" ry="26" fill="#d4d4d8" opacity="0.92" />
+              <ellipse cx="510" cy="542" rx="68" ry="30" fill="#cfcfd4" opacity="0.94" />
+              {/* Minimalist 2D cartoon dots + nose + animated mouth */}
+              <circle cx="434" cy="376" r="10" fill="#09090b" />
+              <circle cx="582" cy="376" r="10" fill="#09090b" />
+              <path d="M 510 390 L 498 468 L 528 474" fill="none" stroke="#09090b" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+              {m === "closed" && <line x1="464" y1="542" x2="556" y2="542" stroke="#09090b" strokeWidth="11" strokeLinecap="round" />}
+              {m === "mid" && <ellipse cx="510" cy="542" rx="28" ry="16" fill="#09090b" />}
+              {m === "open" && <ellipse cx="510" cy="544" rx="34" ry="25" fill="#09090b" />}
+            </svg>
+          </div>
+        ) : (
+          /* Illustrated PNG cutout portrait for You & Dev (with red guilt tint on Dev) */
+          <div
+            style={{
+              position: "relative",
+              width: compact ? 235 : 340,
+              height: compact ? 235 : 340,
+              display: "flex",
+              alignItems: "flex-end",
+              justifyContent: "center",
+            }}
+          >
+            <Img
+              src={staticFile(id === "you" ? "sprites/portrait_you_cutout.png" : "sprites/portrait_dev_cutout.png")}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                filter: guiltyRed ? "sepia(1) hue-rotate(-48deg) saturate(3.2) brightness(0.9)" : "none",
+              }}
+            />
+            {active && (
+              <svg
+                viewBox="290 45 670 670"
+                style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+              >
+                <ellipse cx="610" cy="412" rx="34" ry="15" fill={guiltyRed ? "#cc7a7a" : "#ced5de"} />
+                {m === "mid" && <ellipse cx="610" cy="412" rx="18" ry="9" fill="#18181b" />}
+                {m === "open" && <ellipse cx="610" cy="413" rx="22" ry="13" fill="#18181b" />}
+              </svg>
+            )}
+          </div>
+        )}
 
-        {/* Stylized corporate figure + 2D · _ · face mask (He Hacked His Own Company idiom) */}
-        <svg width={compact ? 210 : 270} height={compact ? 210 : 270} viewBox="0 0 220 220" style={{ zIndex: 2 }}>
-          {/* Suit / shirt */}
-          <path d="M 35 220 C 42 155, 178 155, 185 220 Z" fill={p.shirt} />
-          <path d="M 92 166 L 110 205 L 128 166 Z" fill="#e4e4e7" />
-          {/* Head */}
-          <ellipse cx="110" cy="96" rx="38" ry="46" fill={tintRed ? "#ef4444" : "#d4d4d8"} />
-          {/* Hair */}
-          <path d="M 72 86 C 72 44, 148 44, 148 86 C 138 64, 82 64, 72 86 Z" fill={p.hair} />
-          {/* Minimal 2D face mask: dot eyes + L-nose + animated 3-state mouth */}
-          <circle cx="95" cy="92" r="4" fill="#09090b" />
-          <circle cx="125" cy="92" r="4" fill="#09090b" />
-          <path d="M 110 92 L 107 107 L 114 108" fill="none" stroke="#09090b" strokeWidth="2.5" strokeLinecap="round" />
-          {m === "closed" && <line x1="97" y1="121" x2="123" y2="121" stroke="#09090b" strokeWidth="3" strokeLinecap="round" />}
-          {m === "mid" && <ellipse cx="110" cy="121" rx="9" ry="5" fill="#09090b" />}
-          {m === "open" && <ellipse cx="110" cy="122" rx="11" ry="8" fill="#09090b" />}
-        </svg>
-
-        {/* Active speaker 3-bar waveform pill */}
+        {/* Active Speaker Waveform Indicator */}
         {active && (
           <div
             style={{
@@ -299,7 +277,7 @@ export const MeetCallScene: React.FC<{
               width: 34,
               height: 34,
               borderRadius: "50%",
-              backgroundColor: tintRed ? THEME.red : THEME.cyan,
+              backgroundColor: guiltyRed ? THEME.red : THEME.cyan,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -314,7 +292,6 @@ export const MeetCallScene: React.FC<{
           </div>
         )}
 
-        {/* Name tag */}
         <div
           style={{
             position: "absolute",
@@ -322,18 +299,23 @@ export const MeetCallScene: React.FC<{
             left: 12,
             padding: "4px 10px",
             borderRadius: 6,
-            backgroundColor: "rgba(0,0,0,0.7)",
+            backgroundColor: "rgba(0,0,0,0.75)",
             fontSize: 13,
             fontWeight: 600,
             color: THEME.text,
             zIndex: 5,
           }}
         >
-          {p.name}
+          {name}
         </div>
       </div>
     );
   };
+
+  // False lead strike-out timing (synced to 08_alex_not_stripe: 1074..1285f)
+  const strike1 = interpolate(localFrame, [40, 62], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const strike2 = interpolate(localFrame, [98, 120], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const option3Pulse = localFrame >= 138;
 
   return (
     <div
@@ -349,11 +331,106 @@ export const MeetCallScene: React.FC<{
         position: "relative",
       }}
     >
-      {/* Main stage */}
       <div style={{ flex: 1, display: "flex", gap: 16, overflow: "hidden" }}>
-        {showScreenShare ? (
+        {stage === "grid" ? (
+          <div style={{ flex: 1, display: "flex", gap: 16 }}>
+            {renderTile("you", "You (Sam)")}
+            {renderTile("alex", "Alex (Staff SRE)")}
+            {renderTile("dev", "Dev (Backend)")}
+          </div>
+        ) : stage === "false_lead" ? (
           <>
-            {/* Left: Zoomer Screen Share with ZoomCamera into ttl: 60 */}
+            {/* False Lead Option Board (BugX/Pouria elimination board idiom) */}
+            <div
+              style={{
+                flex: 2.3,
+                borderRadius: 14,
+                backgroundColor: "#09090b",
+                border: `1.5px solid ${THEME.borderLight}`,
+                padding: "28px 32px",
+                display: "flex",
+                flexDirection: "column",
+                gap: 18,
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontFamily: THEME.fontMono, fontSize: 16, fontWeight: 700, color: THEME.cyan }}>
+                  SUSPECT CHECKLIST · POST /checkout (8,100ms)
+                </span>
+                <span style={{ padding: "4px 12px", borderRadius: 16, backgroundColor: "#18181b", border: `1px solid ${THEME.border}`, fontSize: 13 }}>
+                  🖥 Alex (Presenting)
+                </span>
+              </div>
+
+              {[
+                { label: "1. Stripe API  POST /v1/charges", latency: "96 ms", status: "200 OK", strike: strike1, verdict: "NOT STRIPE" },
+                { label: "2. Postgres Index Scan  SELECT * FROM prices", latency: "4 ms", status: "200 OK", strike: strike2, verdict: "NOT INDEX" },
+              ].map((row, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    padding: "16px 20px",
+                    borderRadius: 10,
+                    backgroundColor: "#111114",
+                    border: `1.5px solid ${row.strike > 0.2 ? "rgba(239,68,68,0.4)" : THEME.border}`,
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    position: "relative",
+                    opacity: row.strike > 0.5 ? 0.52 : 1,
+                  }}
+                >
+                  <span style={{ fontFamily: THEME.fontMono, fontSize: 17 }}>{row.label}</span>
+                  <div style={{ display: "flex", gap: 12, alignItems: "center", fontFamily: THEME.fontMono, fontSize: 15 }}>
+                    <span style={{ color: THEME.green }}>{row.latency}</span>
+                    <span style={{ padding: "3px 8px", borderRadius: 6, backgroundColor: "rgba(34,197,94,0.14)", color: THEME.green }}>
+                      {row.status}
+                    </span>
+                    {row.strike > 0.5 && <span style={{ color: THEME.red, fontWeight: 800 }}>✗ {row.verdict}</span>}
+                  </div>
+                  {row.strike > 0 && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: 16,
+                        top: "50%",
+                        height: 2.5,
+                        width: `${row.strike * 92}%`,
+                        backgroundColor: THEME.red,
+                      }}
+                    />
+                  )}
+                </div>
+              ))}
+
+              <div
+                style={{
+                  padding: "18px 20px",
+                  borderRadius: 10,
+                  backgroundColor: option3Pulse ? "rgba(245, 158, 11, 0.12)" : "#111114",
+                  border: `1.5px solid ${option3Pulse ? THEME.amber : THEME.border}`,
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <span style={{ fontFamily: THEME.fontMono, fontSize: 18, fontWeight: 700, color: THEME.amber }}>
+                  3. Unexplained Wait Before Query
+                </span>
+                <span style={{ fontFamily: THEME.fontMono, fontSize: 18, fontWeight: 800, color: THEME.amber }}>
+                  7,900 ms ???
+                </span>
+              </div>
+            </div>
+
+            <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14 }}>
+              {renderTile("alex", "Alex (Staff SRE)", true)}
+              {renderTile("dev", "Dev (Backend)", true)}
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Confession: ZoomCamera pushes smoothly on cache-config.ts without clipping */}
             <div
               style={{
                 flex: 2.3,
@@ -366,36 +443,18 @@ export const MeetCallScene: React.FC<{
             >
               <ZoomCamera
                 keyframes={[
-                  { frame: 165, scale: 1, x: 0, y: 0 },
-                  { frame: 205, scale: 1, x: 0, y: 0 },
-                  { frame: 245, scale: 1.45, x: 90, y: 30 },
-                  { frame: 360, scale: 1.45, x: 90, y: 30 },
+                  { frame: 0, scale: 1, x: 0, y: 0 },
+                  { frame: 45, scale: 1, x: 0, y: 0 },
+                  { frame: 85, scale: 1.22, x: 42, y: 12 },
+                  { frame: 400, scale: 1.22, x: 42, y: 12 },
                 ]}
               >
                 <div style={{ width: "100%", height: "100%", padding: "28px 34px", fontFamily: THEME.fontMono }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-                    <span
-                      style={{
-                        padding: "5px 12px",
-                        borderRadius: 8,
-                        backgroundColor: THEME.surfaceElevated,
-                        border: `1px solid ${THEME.border}`,
-                        fontSize: 14,
-                        color: THEME.text,
-                      }}
-                    >
+                    <span style={{ padding: "5px 12px", borderRadius: 8, backgroundColor: THEME.surfaceElevated, border: `1px solid ${THEME.border}`, fontSize: 14 }}>
                       cache-config.ts
                     </span>
-                    <span
-                      style={{
-                        padding: "5px 12px",
-                        borderRadius: 16,
-                        backgroundColor: THEME.surfaceElevated,
-                        border: `1px solid ${THEME.border}`,
-                        fontSize: 13,
-                        color: THEME.text,
-                      }}
-                    >
+                    <span style={{ padding: "5px 12px", borderRadius: 16, backgroundColor: THEME.surfaceElevated, border: `1px solid ${THEME.border}`, fontSize: 13 }}>
                       🖥 Dev (Presenting)
                     </span>
                   </div>
@@ -413,20 +472,12 @@ export const MeetCallScene: React.FC<{
                       <span>
                         <span style={{ color: "#71717a" }}>16  </span>
                         {"  "}ttlSeconds:{" "}
-                        <span
-                          style={{
-                            color: THEME.red,
-                            fontWeight: 700,
-                            backgroundColor: "rgba(239,68,68,0.18)",
-                            padding: "2px 8px",
-                            borderRadius: 6,
-                          }}
-                        >
+                        <span style={{ color: THEME.red, fontWeight: 700, backgroundColor: "rgba(239,68,68,0.18)", padding: "2px 8px", borderRadius: 6 }}>
                           60
                         </span>
                         ,
                       </span>
-                      {frame >= 235 && (
+                      {localFrame >= 75 && (
                         <span
                           style={{
                             padding: "3px 10px",
@@ -435,7 +486,7 @@ export const MeetCallScene: React.FC<{
                             border: `1px solid ${THEME.amber}`,
                             color: THEME.amber,
                             fontSize: 13,
-                            opacity: Math.min(1, (frame - 235) / 10),
+                            opacity: Math.min(1, (localFrame - 75) / 10),
                           }}
                         >
                           expires every 1m at :00
@@ -455,22 +506,17 @@ export const MeetCallScene: React.FC<{
               </ZoomCamera>
             </div>
 
-            {/* Right column: stacked speakers */}
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14, opacity: Math.max(0.2, shareSpring) }}>
-              {renderAvatarTile(participants[1], true)}
-              {renderAvatarTile(participants[2], true)}
+            <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14 }}>
+              {renderTile("alex", "Alex (Staff SRE)", true)}
+              {renderTile("dev", "Dev (Backend)", true)}
             </div>
           </>
-        ) : (
-          <div style={{ flex: 1, display: "flex", gap: 16 }}>
-            {participants.map((p) => renderAvatarTile(p, false))}
-          </div>
         )}
       </div>
 
       {/* Bottom Google Meet control bar */}
       <div style={{ height: 48, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 8px" }}>
-        <span style={{ color: THEME.muted, fontSize: 14 }}>02:52 AM · Incident #8192</span>
+        <span style={{ color: THEME.muted, fontSize: 14 }}>02:52 AM · meet.google.com/pls-subs-cribe</span>
         <div style={{ display: "flex", gap: 10 }}>
           {["🎤", "📷", "🖥", "⋮"].map((icon, i) => (
             <div
@@ -479,7 +525,7 @@ export const MeetCallScene: React.FC<{
                 width: 40,
                 height: 40,
                 borderRadius: "50%",
-                backgroundColor: i === 2 && showScreenShare ? THEME.green : "#27272a",
+                backgroundColor: i === 2 && stage !== "grid" ? THEME.green : "#27272a",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -489,34 +535,16 @@ export const MeetCallScene: React.FC<{
               {icon}
             </div>
           ))}
-          <div
-            style={{
-              width: 56,
-              height: 40,
-              borderRadius: 20,
-              backgroundColor: THEME.red,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 16,
-              color: "#fff",
-              fontWeight: 700,
-            }}
-          >
+          <div style={{ width: 56, height: 40, borderRadius: 20, backgroundColor: THEME.red, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: "#fff", fontWeight: 700 }}>
             ✕
           </div>
         </div>
         <span style={{ color: THEME.muted, fontSize: 14 }}>👥 3</span>
       </div>
 
-      <Cursor
-        keyframes={[
-          { frame: 130, x: 250, y: 420 },
-          { frame: 158, x: 525, y: 472 },
-          { frame: 230, x: 340, y: 245 },
-        ]}
-        clickFrames={[160]}
-      />
+      {stage === "false_lead" && (
+        <Cursor keyframes={[{ frame: 0, x: 400, y: 380 }, { frame: 40, x: 510, y: 215 }, { frame: 100, x: 510, y: 295 }]} clickFrames={[38, 96]} />
+      )}
     </div>
   );
 };

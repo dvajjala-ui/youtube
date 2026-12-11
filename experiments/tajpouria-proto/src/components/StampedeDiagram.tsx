@@ -5,15 +5,15 @@ import { THEME } from "../theme";
 export const StampedeDiagram: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // 0..579 frames (19.3s total sequence: 1040..1620f; 1275..1395f is Wojak reaction cut)
-  const isExpired = frame >= 35 && frame < 395;
-  const isFixed = frame >= 395;
+  // 0..595 frames (2350..2945f; 2608..2730f is crying engineer interrupt; fix hits on "jitter" at 2775f = local 425f)
+  const isExpired = frame >= 30 && frame < 425;
+  const isFixed = frame >= 425;
 
-  // Fill 20-slot DB pool during stampede, then drain cleanly ON CAMERA at 47.2s..50.0s
+  // Fill 20-slot DB pool during stampede, then drain cleanly ON CAMERA during "watch the connection pool drain clean"
   const filledSlots = isFixed
-    ? Math.max(2, Math.round(interpolate(frame, [395, 470], [20, 3], { extrapolateRight: "clamp" })))
+    ? Math.max(2, Math.round(interpolate(frame, [455, 535], [20, 3], { extrapolateRight: "clamp" })))
     : isExpired
-    ? Math.min(20, Math.round(interpolate(frame, [45, 130], [3, 20], { extrapolateRight: "clamp" })))
+    ? Math.min(20, Math.round(interpolate(frame, [40, 125], [3, 20], { extrapolateRight: "clamp" })))
     : 3;
 
   const showBanner = frame >= 95 && frame < 245;

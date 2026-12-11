@@ -1,757 +1,1456 @@
 {
   "fps": 30,
-  "durationSec": 60,
+  "durationSec": 104.41,
+  "totalFrames": 3132,
   "lines": [
     {
       "id": "01_alert",
       "speaker": "pager",
-      "startSec": 1.6,
-      "durationSec": 4.352,
-      "endSec": 5.952,
+      "source": "tts",
+      "durationSec": 4.096,
       "text": "Critical alert. Checkout timeout. Production. Please acknowledge.",
       "file": "audio/01_alert.wav",
       "words": [
         {
           "word": "Critical",
-          "offsetSec": 0.095,
-          "durationSec": 0.409
+          "offsetSec": 0.097,
+          "durationSec": 0.425
         },
         {
           "word": "alert",
-          "offsetSec": 0.516,
-          "durationSec": 0.455
+          "offsetSec": 0.533,
+          "durationSec": 0.472
         },
         {
           "word": "Checkout",
-          "offsetSec": 1.75,
-          "durationSec": 0.455
+          "offsetSec": 1.816,
+          "durationSec": 0.472
         },
         {
           "word": "timeout",
-          "offsetSec": 2.216,
-          "durationSec": 0.614
+          "offsetSec": 2.3,
+          "durationSec": 0.637
         },
         {
           "word": "Production",
-          "offsetSec": 3.614,
-          "durationSec": 0.705
+          "offsetSec": 3.75,
+          "durationSec": 0.731
         },
         {
           "word": "Please",
-          "offsetSec": 5.102,
-          "durationSec": 0.261
+          "offsetSec": 5.295,
+          "durationSec": 0.271
         },
         {
           "word": "acknowledge",
-          "offsetSec": 5.375,
-          "durationSec": 0.625
+          "offsetSec": 5.578,
+          "durationSec": 0.649
         }
-      ]
+      ],
+      "startSec": 1.8,
+      "endSec": 5.896,
+      "startFrame": 54,
+      "durationFrames": 127
     },
     {
       "id": "02_wojak_wake",
       "speaker": "wojak",
-      "startSec": 6.4,
-      "durationSec": 4.896,
-      "endSec": 11.296,
-      "text": "Two forty-seven AM... wait, why did checkout latency jump to eight seconds?",
+      "source": "tts",
+      "durationSec": 4.713,
+      "text": "Two forty-seven AM... wait, why did checkout latency spike to eight seconds?",
       "file": "audio/02_wojak_wake.wav",
       "words": [
         {
           "word": "Two",
           "offsetSec": 0.1,
-          "durationSec": 0.25
+          "durationSec": 0.257
         },
         {
           "word": "forty-seven",
-          "offsetSec": 0.362,
-          "durationSec": 0.643
+          "offsetSec": 0.37,
+          "durationSec": 0.662
         },
         {
           "word": "AM",
-          "offsetSec": 1.017,
-          "durationSec": 0.429
+          "offsetSec": 1.044,
+          "durationSec": 0.453
         },
         {
           "word": "wait",
-          "offsetSec": 1.671,
-          "durationSec": 0.333
+          "offsetSec": 1.705,
+          "durationSec": 0.343
         },
         {
           "word": "why",
-          "offsetSec": 2.112,
-          "durationSec": 0.19
+          "offsetSec": 2.171,
+          "durationSec": 0.184
         },
         {
           "word": "did",
-          "offsetSec": 2.314,
-          "durationSec": 0.179
+          "offsetSec": 2.367,
+          "durationSec": 0.184
         },
         {
           "word": "checkout",
-          "offsetSec": 2.505,
-          "durationSec": 0.381
+          "offsetSec": 2.563,
+          "durationSec": 0.392
         },
         {
           "word": "latency",
-          "offsetSec": 2.898,
-          "durationSec": 0.464
-        },
-        {
-          "word": "jump",
-          "offsetSec": 3.374,
-          "durationSec": 0.298
-        },
-        {
-          "word": "to",
-          "offsetSec": 3.683,
-          "durationSec": 0.083
-        },
-        {
-          "word": "eight",
-          "offsetSec": 3.779,
-          "durationSec": 0.19
-        },
-        {
-          "word": "seconds",
-          "offsetSec": 3.981,
-          "durationSec": 0.655
-        }
-      ]
-    },
-    {
-      "id": "03_narrator_call",
-      "speaker": "narrator",
-      "startSec": 10.6,
-      "durationSec": 3.152,
-      "endSec": 13.752,
-      "text": "Five minutes later, the team jumped on an emergency call.",
-      "file": "audio/03_narrator_call.wav",
-      "words": [
-        {
-          "word": "Five",
-          "offsetSec": 0.139,
-          "durationSec": 0.197
-        },
-        {
-          "word": "minutes",
-          "offsetSec": 0.336,
-          "durationSec": 0.208
-        },
-        {
-          "word": "later",
-          "offsetSec": 0.556,
-          "durationSec": 0.312
-        },
-        {
-          "word": "the",
-          "offsetSec": 1.238,
-          "durationSec": 0.081
-        },
-        {
-          "word": "team",
-          "offsetSec": 1.319,
-          "durationSec": 0.266
-        },
-        {
-          "word": "jumped",
-          "offsetSec": 1.586,
-          "durationSec": 0.336
-        },
-        {
-          "word": "on",
-          "offsetSec": 1.979,
-          "durationSec": 0.104
-        },
-        {
-          "word": "an",
-          "offsetSec": 2.095,
-          "durationSec": 0.046
-        },
-        {
-          "word": "emergency",
-          "offsetSec": 2.141,
-          "durationSec": 0.521
-        },
-        {
-          "word": "call",
-          "offsetSec": 2.662,
-          "durationSec": 0.359
-        }
-      ]
-    },
-    {
-      "id": "04_lead_ask",
-      "speaker": "lead",
-      "startSec": 14.0,
-      "durationSec": 2.626,
-      "endSec": 16.626,
-      "text": "Dev, what changed in tonight's deploy?",
-      "file": "audio/04_lead_ask.wav",
-      "words": [
-        {
-          "word": "Dev",
-          "offsetSec": 0.098,
-          "durationSec": 0.405
-        },
-        {
-          "word": "what",
-          "offsetSec": 0.729,
-          "durationSec": 0.19
-        },
-        {
-          "word": "changed",
-          "offsetSec": 0.931,
-          "durationSec": 0.405
-        },
-        {
-          "word": "in",
-          "offsetSec": 1.348,
-          "durationSec": 0.107
-        },
-        {
-          "word": "tonight's",
-          "offsetSec": 1.467,
-          "durationSec": 0.369
-        },
-        {
-          "word": "deploy",
-          "offsetSec": 1.848,
-          "durationSec": 0.524
-        }
-      ]
-    },
-    {
-      "id": "05_dev_admit",
-      "speaker": "dev",
-      "startSec": 16.5,
-      "durationSec": 5.039,
-      "endSec": 21.539,
-      "text": "Nothing! I just set the Redis cache TTL to sixty seconds so prices stay fresh.",
-      "file": "audio/05_dev_admit.wav",
-      "words": [
-        {
-          "word": "Nothing",
-          "offsetSec": 0.1,
-          "durationSec": 0.567
-        },
-        {
-          "word": "I",
-          "offsetSec": 1.462,
-          "durationSec": 0.15
-        },
-        {
-          "word": "just",
-          "offsetSec": 1.624,
-          "durationSec": 0.232
-        },
-        {
-          "word": "set",
-          "offsetSec": 1.867,
-          "durationSec": 0.162
-        },
-        {
-          "word": "the",
-          "offsetSec": 2.041,
-          "durationSec": 0.069
-        },
-        {
-          "word": "Redis",
-          "offsetSec": 2.122,
-          "durationSec": 0.289
-        },
-        {
-          "word": "cache",
-          "offsetSec": 2.423,
-          "durationSec": 0.266
-        },
-        {
-          "word": "TTL",
-          "offsetSec": 2.7,
-          "durationSec": 0.544
-        },
-        {
-          "word": "to",
-          "offsetSec": 3.256,
-          "durationSec": 0.093
-        },
-        {
-          "word": "sixty",
-          "offsetSec": 3.36,
-          "durationSec": 0.347
-        },
-        {
-          "word": "seconds",
-          "offsetSec": 3.719,
-          "durationSec": 0.382
-        },
-        {
-          "word": "so",
-          "offsetSec": 4.112,
-          "durationSec": 0.15
-        },
-        {
-          "word": "prices",
-          "offsetSec": 4.275,
-          "durationSec": 0.405
-        },
-        {
-          "word": "stay",
-          "offsetSec": 4.691,
-          "durationSec": 0.243
-        },
-        {
-          "word": "fresh",
-          "offsetSec": 4.946,
-          "durationSec": 0.532
-        }
-      ]
-    },
-    {
-      "id": "06_narrator_grafana",
-      "speaker": "narrator",
-      "startSec": 21.8,
-      "durationSec": 4.15,
-      "endSec": 25.95,
-      "text": "Let's check Grafana. Filter for checkout errors and cache misses.",
-      "file": "audio/06_narrator_grafana.wav",
-      "words": [
-        {
-          "word": "Let's",
-          "offsetSec": 0.081,
-          "durationSec": 0.116
-        },
-        {
-          "word": "check",
-          "offsetSec": 0.197,
-          "durationSec": 0.208
-        },
-        {
-          "word": "Grafana",
-          "offsetSec": 0.405,
-          "durationSec": 0.625
-        },
-        {
-          "word": "Filter",
-          "offsetSec": 1.447,
-          "durationSec": 0.266
-        },
-        {
-          "word": "for",
-          "offsetSec": 1.713,
-          "durationSec": 0.104
-        },
-        {
-          "word": "checkout",
-          "offsetSec": 1.817,
-          "durationSec": 0.463
-        },
-        {
-          "word": "errors",
-          "offsetSec": 2.407,
-          "durationSec": 0.475
-        },
-        {
-          "word": "and",
-          "offsetSec": 3.044,
-          "durationSec": 0.139
-        },
-        {
-          "word": "cache",
-          "offsetSec": 3.183,
-          "durationSec": 0.347
-        },
-        {
-          "word": "misses",
-          "offsetSec": 3.53,
-          "durationSec": 0.521
-        }
-      ]
-    },
-    {
-      "id": "07_narrator_spike",
-      "speaker": "narrator",
-      "startSec": 27.2,
-      "durationSec": 6.261,
-      "endSec": 33.461,
-      "text": "Every single minute, right on the zero-second mark, database queries spike to fourteen hundred per second.",
-      "file": "audio/07_narrator_spike.wav",
-      "words": [
-        {
-          "word": "Every",
-          "offsetSec": 0.093,
-          "durationSec": 0.232
-        },
-        {
-          "word": "single",
-          "offsetSec": 0.324,
-          "durationSec": 0.278
-        },
-        {
-          "word": "minute",
-          "offsetSec": 0.602,
-          "durationSec": 0.289
-        },
-        {
-          "word": "right",
-          "offsetSec": 1.296,
-          "durationSec": 0.417
-        },
-        {
-          "word": "on",
-          "offsetSec": 1.863,
-          "durationSec": 0.104
-        },
-        {
-          "word": "the",
-          "offsetSec": 1.968,
-          "durationSec": 0.058
-        },
-        {
-          "word": "zero-second",
-          "offsetSec": 2.025,
-          "durationSec": 0.637
-        },
-        {
-          "word": "mark",
-          "offsetSec": 2.662,
-          "durationSec": 0.347
-        },
-        {
-          "word": "database",
-          "offsetSec": 3.264,
-          "durationSec": 0.44
-        },
-        {
-          "word": "queries",
-          "offsetSec": 3.704,
-          "durationSec": 0.394
+          "offsetSec": 2.968,
+          "durationSec": 0.478
         },
         {
           "word": "spike",
-          "offsetSec": 4.294,
-          "durationSec": 0.405
+          "offsetSec": 3.458,
+          "durationSec": 0.331
         },
         {
           "word": "to",
-          "offsetSec": 4.838,
-          "durationSec": 0.093
+          "offsetSec": 3.801,
+          "durationSec": 0.086
         },
         {
-          "word": "fourteen",
-          "offsetSec": 4.942,
-          "durationSec": 0.579
+          "word": "eight",
+          "offsetSec": 3.899,
+          "durationSec": 0.184
         },
         {
-          "word": "hundred",
-          "offsetSec": 5.521,
-          "durationSec": 0.266
-        },
-        {
-          "word": "per",
-          "offsetSec": 5.787,
-          "durationSec": 0.127
-        },
-        {
-          "word": "second",
-          "offsetSec": 5.914,
-          "durationSec": 0.451
+          "word": "seconds",
+          "offsetSec": 4.095,
+          "durationSec": 0.674
         }
-      ]
+      ],
+      "startSec": 6.346,
+      "endSec": 11.059,
+      "startFrame": 190,
+      "durationFrames": 145
     },
     {
-      "id": "08_narrator_stampede",
+      "id": "03_narrator_intro",
       "speaker": "narrator",
-      "startSec": 34.8,
-      "durationSec": 7.447,
-      "endSec": 42.247,
-      "text": "That is a cache stampede. When every key expires at once, thousands of requests miss Redis together and slam Postgres.",
-      "file": "audio/08_narrator_stampede.wav",
+      "source": "tts",
+      "durationSec": 5.273,
+      "text": "Meet Sam. Six hours ago, he promised himself nothing ever breaks on a Friday night.",
+      "file": "audio/03_narrator_intro.wav",
       "words": [
         {
-          "word": "That",
-          "offsetSec": 0.093,
-          "durationSec": 0.046
+          "word": "Meet",
+          "offsetSec": 0.086,
+          "durationSec": 0.208
         },
         {
-          "word": "is",
-          "offsetSec": 0.139,
-          "durationSec": 0.069
+          "word": "Sam",
+          "offsetSec": 0.294,
+          "durationSec": 0.429
         },
         {
-          "word": "a",
-          "offsetSec": 0.22,
-          "durationSec": 0.046
+          "word": "Six",
+          "offsetSec": 1.115,
+          "durationSec": 0.233
         },
         {
-          "word": "cache",
-          "offsetSec": 0.266,
-          "durationSec": 0.336
+          "word": "hours",
+          "offsetSec": 1.36,
+          "durationSec": 0.282
         },
         {
-          "word": "stampede",
-          "offsetSec": 0.602,
-          "durationSec": 0.556
+          "word": "ago",
+          "offsetSec": 1.654,
+          "durationSec": 0.368
         },
         {
-          "word": "When",
-          "offsetSec": 1.539,
-          "durationSec": 0.162
+          "word": "he",
+          "offsetSec": 2.39,
+          "durationSec": 0.086
         },
         {
-          "word": "every",
-          "offsetSec": 1.713,
-          "durationSec": 0.312
+          "word": "promised",
+          "offsetSec": 2.475,
+          "durationSec": 0.478
         },
         {
-          "word": "key",
-          "offsetSec": 2.037,
-          "durationSec": 0.394
+          "word": "himself",
+          "offsetSec": 2.953,
+          "durationSec": 0.527
         },
         {
-          "word": "expires",
-          "offsetSec": 2.442,
-          "durationSec": 0.648
-        },
-        {
-          "word": "at",
-          "offsetSec": 3.09,
-          "durationSec": 0.093
-        },
-        {
-          "word": "once",
-          "offsetSec": 3.183,
-          "durationSec": 0.544
-        },
-        {
-          "word": "thousands",
-          "offsetSec": 4.132,
-          "durationSec": 0.382
-        },
-        {
-          "word": "of",
-          "offsetSec": 4.514,
-          "durationSec": 0.058
-        },
-        {
-          "word": "requests",
-          "offsetSec": 4.583,
-          "durationSec": 0.509
-        },
-        {
-          "word": "miss",
-          "offsetSec": 5.104,
-          "durationSec": 0.347
-        },
-        {
-          "word": "Redis",
-          "offsetSec": 5.463,
-          "durationSec": 0.289
-        },
-        {
-          "word": "together",
-          "offsetSec": 5.764,
-          "durationSec": 0.498
-        },
-        {
-          "word": "and",
-          "offsetSec": 6.424,
-          "durationSec": 0.081
-        },
-        {
-          "word": "slam",
-          "offsetSec": 6.516,
-          "durationSec": 0.382
-        },
-        {
-          "word": "Postgres",
-          "offsetSec": 6.91,
-          "durationSec": 0.625
-        }
-      ]
-    },
-    {
-      "id": "09_wojak_pool",
-      "speaker": "wojak",
-      "startSec": 43.2,
-      "durationSec": 3.57,
-      "endSec": 46.77,
-      "text": "Wait\u2014so all twenty database connections jammed up instantly?",
-      "file": "audio/09_wojak_pool.wav",
-      "words": [
-        {
-          "word": "Wait",
-          "offsetSec": 0.098,
-          "durationSec": 0.359
-        },
-        {
-          "word": "so",
-          "offsetSec": 0.631,
-          "durationSec": 0.174
-        },
-        {
-          "word": "all",
-          "offsetSec": 0.816,
-          "durationSec": 0.174
-        },
-        {
-          "word": "twenty",
-          "offsetSec": 1.001,
-          "durationSec": 0.289
-        },
-        {
-          "word": "database",
-          "offsetSec": 1.302,
-          "durationSec": 0.463
-        },
-        {
-          "word": "connections",
-          "offsetSec": 1.776,
-          "durationSec": 0.532
-        },
-        {
-          "word": "jammed",
-          "offsetSec": 2.32,
-          "durationSec": 0.312
-        },
-        {
-          "word": "up",
-          "offsetSec": 2.644,
-          "durationSec": 0.127
-        },
-        {
-          "word": "instantly",
-          "offsetSec": 2.783,
-          "durationSec": 0.475
-        }
-      ]
-    },
-    {
-      "id": "10_narrator_fix",
-      "speaker": "narrator",
-      "startSec": 47.4,
-      "durationSec": 5.407,
-      "endSec": 52.807,
-      "text": "Yep. Add random jitter to the TTL, redeploy, and watch the connection pool drain clean.",
-      "file": "audio/10_narrator_fix.wav",
-      "words": [
-        {
-          "word": "Yep",
-          "offsetSec": 0.093,
-          "durationSec": 0.243
-        },
-        {
-          "word": "Add",
-          "offsetSec": 0.718,
-          "durationSec": 0.197
-        },
-        {
-          "word": "random",
-          "offsetSec": 0.914,
-          "durationSec": 0.336
-        },
-        {
-          "word": "jitter",
-          "offsetSec": 1.25,
-          "durationSec": 0.347
-        },
-        {
-          "word": "to",
-          "offsetSec": 1.597,
-          "durationSec": 0.093
-        },
-        {
-          "word": "the",
-          "offsetSec": 1.69,
-          "durationSec": 0.093
-        },
-        {
-          "word": "TTL",
-          "offsetSec": 1.782,
+          "word": "nothing",
+          "offsetSec": 3.493,
           "durationSec": 0.613
         },
         {
-          "word": "redeploy",
-          "offsetSec": 2.662,
-          "durationSec": 0.671
+          "word": "ever",
+          "offsetSec": 4.179,
+          "durationSec": 0.257
         },
         {
-          "word": "and",
-          "offsetSec": 3.727,
-          "durationSec": 0.174
+          "word": "breaks",
+          "offsetSec": 4.436,
+          "durationSec": 0.38
         },
         {
-          "word": "watch",
-          "offsetSec": 3.912,
-          "durationSec": 0.243
+          "word": "on",
+          "offsetSec": 4.816,
+          "durationSec": 0.074
+        },
+        {
+          "word": "a",
+          "offsetSec": 4.89,
+          "durationSec": 0.037
+        },
+        {
+          "word": "Friday",
+          "offsetSec": 4.926,
+          "durationSec": 0.355
+        },
+        {
+          "word": "night",
+          "offsetSec": 5.294,
+          "durationSec": 0.38
+        }
+      ],
+      "startSec": 11.409,
+      "endSec": 16.682,
+      "startFrame": 342,
+      "durationFrames": 162
+    },
+    {
+      "id": "04_wojak_jinx",
+      "speaker": "wojak",
+      "source": "tts",
+      "durationSec": 2.373,
+      "text": "Wait... did you just jinx my on-call shift?",
+      "file": "audio/04_wojak_jinx.wav",
+      "words": [
+        {
+          "word": "Wait",
+          "offsetSec": 0.1,
+          "durationSec": 0.397
+        },
+        {
+          "word": "did",
+          "offsetSec": 0.677,
+          "durationSec": 0.12
+        },
+        {
+          "word": "you",
+          "offsetSec": 0.809,
+          "durationSec": 0.072
+        },
+        {
+          "word": "just",
+          "offsetSec": 0.893,
+          "durationSec": 0.204
+        },
+        {
+          "word": "jinx",
+          "offsetSec": 1.11,
+          "durationSec": 0.3
+        },
+        {
+          "word": "my",
+          "offsetSec": 1.422,
+          "durationSec": 0.18
+        },
+        {
+          "word": "on-call",
+          "offsetSec": 1.614,
+          "durationSec": 0.349
+        },
+        {
+          "word": "shift",
+          "offsetSec": 1.975,
+          "durationSec": 0.481
+        }
+      ],
+      "startSec": 16.932,
+      "endSec": 19.305,
+      "startFrame": 508,
+      "durationFrames": 75
+    },
+    {
+      "id": "05_narrator_store",
+      "speaker": "narrator",
+      "source": "tts",
+      "durationSec": 6.568,
+      "text": "Out in production, customers could not pay. Every minute this dragged on, checkout revenue was flatlining.",
+      "file": "audio/05_narrator_store.wav",
+      "words": [
+        {
+          "word": "Out",
+          "offsetSec": 0.086,
+          "durationSec": 0.135
+        },
+        {
+          "word": "in",
+          "offsetSec": 0.233,
+          "durationSec": 0.074
+        },
+        {
+          "word": "production",
+          "offsetSec": 0.319,
+          "durationSec": 0.551
+        },
+        {
+          "word": "customers",
+          "offsetSec": 1.066,
+          "durationSec": 0.674
+        },
+        {
+          "word": "could",
+          "offsetSec": 1.875,
+          "durationSec": 0.147
+        },
+        {
+          "word": "not",
+          "offsetSec": 2.022,
+          "durationSec": 0.294
+        },
+        {
+          "word": "pay",
+          "offsetSec": 2.328,
+          "durationSec": 0.38
+        },
+        {
+          "word": "Every",
+          "offsetSec": 3.1,
+          "durationSec": 0.233
+        },
+        {
+          "word": "minute",
+          "offsetSec": 3.333,
+          "durationSec": 0.404
+        },
+        {
+          "word": "this",
+          "offsetSec": 3.787,
+          "durationSec": 0.208
+        },
+        {
+          "word": "dragged",
+          "offsetSec": 4.007,
+          "durationSec": 0.441
+        },
+        {
+          "word": "on",
+          "offsetSec": 4.449,
+          "durationSec": 0.306
+        },
+        {
+          "word": "checkout",
+          "offsetSec": 5.123,
+          "durationSec": 0.429
+        },
+        {
+          "word": "revenue",
+          "offsetSec": 5.551,
+          "durationSec": 0.466
+        },
+        {
+          "word": "was",
+          "offsetSec": 6.115,
+          "durationSec": 0.135
+        },
+        {
+          "word": "flatlining",
+          "offsetSec": 6.25,
+          "durationSec": 0.723
+        }
+      ],
+      "startSec": 19.755,
+      "endSec": 26.323,
+      "startFrame": 593,
+      "durationFrames": 201
+    },
+    {
+      "id": "06_narrator_call",
+      "speaker": "narrator",
+      "source": "tts",
+      "durationSec": 2.966,
+      "text": "Five minutes later, the team jumped on an emergency call.",
+      "file": "audio/06_narrator_call.wav",
+      "words": [
+        {
+          "word": "Five",
+          "offsetSec": 0.134,
+          "durationSec": 0.255
+        },
+        {
+          "word": "minutes",
+          "offsetSec": 0.388,
+          "durationSec": 0.255
+        },
+        {
+          "word": "later",
+          "offsetSec": 0.643,
+          "durationSec": 0.291
         },
         {
           "word": "the",
-          "offsetSec": 4.155,
-          "durationSec": 0.081
+          "offsetSec": 1.347,
+          "durationSec": 0.085
+        },
+        {
+          "word": "team",
+          "offsetSec": 1.432,
+          "durationSec": 0.267
+        },
+        {
+          "word": "jumped",
+          "offsetSec": 1.711,
+          "durationSec": 0.352
+        },
+        {
+          "word": "on",
+          "offsetSec": 2.124,
+          "durationSec": 0.109
+        },
+        {
+          "word": "an",
+          "offsetSec": 2.245,
+          "durationSec": 0.049
+        },
+        {
+          "word": "emergency",
+          "offsetSec": 2.306,
+          "durationSec": 0.498
+        },
+        {
+          "word": "call",
+          "offsetSec": 2.816,
+          "durationSec": 0.364
+        }
+      ],
+      "startSec": 26.873,
+      "endSec": 29.839,
+      "startFrame": 806,
+      "durationFrames": 93
+    },
+    {
+      "id": "07_alex_stripe",
+      "speaker": "alex",
+      "source": "tts",
+      "durationSec": 5.002,
+      "text": "First suspect: Stripe API. Third-party payment webhooks always flake at night.",
+      "file": "audio/07_alex_stripe.wav",
+      "words": [
+        {
+          "word": "First",
+          "offsetSec": 0.099,
+          "durationSec": 0.392
+        },
+        {
+          "word": "suspect",
+          "offsetSec": 0.503,
+          "durationSec": 0.601
+        },
+        {
+          "word": "Stripe",
+          "offsetSec": 1.337,
+          "durationSec": 0.392
+        },
+        {
+          "word": "API",
+          "offsetSec": 1.741,
+          "durationSec": 0.674
+        },
+        {
+          "word": "Third-party",
+          "offsetSec": 3.26,
+          "durationSec": 0.588
+        },
+        {
+          "word": "payment",
+          "offsetSec": 3.86,
+          "durationSec": 0.368
+        },
+        {
+          "word": "webhooks",
+          "offsetSec": 4.24,
+          "durationSec": 0.49
+        },
+        {
+          "word": "always",
+          "offsetSec": 4.743,
+          "durationSec": 0.355
+        },
+        {
+          "word": "flake",
+          "offsetSec": 5.11,
+          "durationSec": 0.306
+        },
+        {
+          "word": "at",
+          "offsetSec": 5.429,
+          "durationSec": 0.086
+        },
+        {
+          "word": "night",
+          "offsetSec": 5.527,
+          "durationSec": 0.368
+        }
+      ],
+      "startSec": 30.239,
+      "endSec": 35.241,
+      "startFrame": 907,
+      "durationFrames": 154
+    },
+    {
+      "id": "08_alex_not_stripe",
+      "speaker": "alex",
+      "source": "tts",
+      "durationSec": 6.995,
+      "text": "Wait\u2014Stripe responded in ninety-six milliseconds, and the database query took four. So what is eating eight full seconds?",
+      "file": "audio/08_alex_not_stripe.wav",
+      "words": [
+        {
+          "word": "Wait",
+          "offsetSec": 0.099,
+          "durationSec": 0.352
+        },
+        {
+          "word": "Stripe",
+          "offsetSec": 0.766,
+          "durationSec": 0.364
+        },
+        {
+          "word": "responded",
+          "offsetSec": 1.142,
+          "durationSec": 0.522
+        },
+        {
+          "word": "in",
+          "offsetSec": 1.676,
+          "durationSec": 0.121
+        },
+        {
+          "word": "ninety-six",
+          "offsetSec": 1.81,
+          "durationSec": 0.558
+        },
+        {
+          "word": "milliseconds",
+          "offsetSec": 2.38,
+          "durationSec": 0.74
+        },
+        {
+          "word": "and",
+          "offsetSec": 3.339,
+          "durationSec": 0.121
+        },
+        {
+          "word": "the",
+          "offsetSec": 3.472,
+          "durationSec": 0.097
+        },
+        {
+          "word": "database",
+          "offsetSec": 3.582,
+          "durationSec": 0.473
+        },
+        {
+          "word": "query",
+          "offsetSec": 4.067,
+          "durationSec": 0.34
+        },
+        {
+          "word": "took",
+          "offsetSec": 4.419,
+          "durationSec": 0.218
+        },
+        {
+          "word": "four",
+          "offsetSec": 4.649,
+          "durationSec": 0.425
+        },
+        {
+          "word": "So",
+          "offsetSec": 5.91,
+          "durationSec": 0.267
+        },
+        {
+          "word": "what",
+          "offsetSec": 6.189,
+          "durationSec": 0.194
+        },
+        {
+          "word": "is",
+          "offsetSec": 6.396,
+          "durationSec": 0.121
+        },
+        {
+          "word": "eating",
+          "offsetSec": 6.529,
+          "durationSec": 0.303
+        },
+        {
+          "word": "eight",
+          "offsetSec": 6.845,
+          "durationSec": 0.158
+        },
+        {
+          "word": "full",
+          "offsetSec": 7.015,
+          "durationSec": 0.255
+        },
+        {
+          "word": "seconds",
+          "offsetSec": 7.282,
+          "durationSec": 0.595
+        }
+      ],
+      "startSec": 35.791,
+      "endSec": 42.786,
+      "startFrame": 1074,
+      "durationFrames": 214
+    },
+    {
+      "id": "09_dev_admit",
+      "speaker": "dev",
+      "source": "tts",
+      "durationSec": 6.555,
+      "text": "Okay... I did push one tiny change. I set the Redis cache TTL to sixty seconds so prices stay fresh.",
+      "file": "audio/09_dev_admit.wav",
+      "words": [
+        {
+          "word": "Okay",
+          "offsetSec": 0.1,
+          "durationSec": 0.625
+        },
+        {
+          "word": "I",
+          "offsetSec": 1.552,
+          "durationSec": 0.12
+        },
+        {
+          "word": "did",
+          "offsetSec": 1.685,
+          "durationSec": 0.156
+        },
+        {
+          "word": "push",
+          "offsetSec": 1.853,
+          "durationSec": 0.252
+        },
+        {
+          "word": "one",
+          "offsetSec": 2.117,
+          "durationSec": 0.24
+        },
+        {
+          "word": "tiny",
+          "offsetSec": 2.37,
+          "durationSec": 0.361
+        },
+        {
+          "word": "change",
+          "offsetSec": 2.742,
+          "durationSec": 0.589
+        },
+        {
+          "word": "I",
+          "offsetSec": 4.161,
+          "durationSec": 0.144
+        },
+        {
+          "word": "set",
+          "offsetSec": 4.317,
+          "durationSec": 0.24
+        },
+        {
+          "word": "the",
+          "offsetSec": 4.569,
+          "durationSec": 0.084
+        },
+        {
+          "word": "Redis",
+          "offsetSec": 4.665,
+          "durationSec": 0.3
+        },
+        {
+          "word": "cache",
+          "offsetSec": 4.978,
+          "durationSec": 0.276
+        },
+        {
+          "word": "TTL",
+          "offsetSec": 5.266,
+          "durationSec": 0.541
+        },
+        {
+          "word": "to",
+          "offsetSec": 5.819,
+          "durationSec": 0.096
+        },
+        {
+          "word": "sixty",
+          "offsetSec": 5.927,
+          "durationSec": 0.361
+        },
+        {
+          "word": "seconds",
+          "offsetSec": 6.3,
+          "durationSec": 0.397
+        },
+        {
+          "word": "so",
+          "offsetSec": 6.709,
+          "durationSec": 0.156
+        },
+        {
+          "word": "prices",
+          "offsetSec": 6.877,
+          "durationSec": 0.397
+        },
+        {
+          "word": "stay",
+          "offsetSec": 7.286,
+          "durationSec": 0.252
+        },
+        {
+          "word": "fresh",
+          "offsetSec": 7.55,
+          "durationSec": 0.553
+        }
+      ],
+      "startSec": 43.236,
+      "endSec": 49.791,
+      "startFrame": 1297,
+      "durationFrames": 201
+    },
+    {
+      "id": "10_narrator_grafana",
+      "speaker": "narrator",
+      "source": "tts",
+      "durationSec": 3.356,
+      "text": "Let's check Grafana and filter for checkout cache misses.",
+      "file": "audio/10_narrator_grafana.wav",
+      "words": [
+        {
+          "word": "Let's",
+          "offsetSec": 0.098,
+          "durationSec": 0.11
+        },
+        {
+          "word": "check",
+          "offsetSec": 0.208,
+          "durationSec": 0.184
+        },
+        {
+          "word": "Grafana",
+          "offsetSec": 0.404,
+          "durationSec": 0.674
+        },
+        {
+          "word": "and",
+          "offsetSec": 1.299,
+          "durationSec": 0.135
+        },
+        {
+          "word": "filter",
+          "offsetSec": 1.446,
+          "durationSec": 0.478
+        },
+        {
+          "word": "for",
+          "offsetSec": 1.936,
+          "durationSec": 0.098
+        },
+        {
+          "word": "checkout",
+          "offsetSec": 2.034,
+          "durationSec": 0.441
+        },
+        {
+          "word": "cache",
+          "offsetSec": 2.475,
+          "durationSec": 0.331
+        },
+        {
+          "word": "misses",
+          "offsetSec": 2.806,
+          "durationSec": 0.539
+        }
+      ],
+      "startSec": 50.291,
+      "endSec": 53.647,
+      "startFrame": 1509,
+      "durationFrames": 105
+    },
+    {
+      "id": "11_narrator_spike",
+      "speaker": "narrator",
+      "source": "tts",
+      "durationSec": 6.895,
+      "text": "Look at that pattern. Every single minute, right on the zero-second mark, database queries jump to fourteen hundred per second.",
+      "file": "audio/11_narrator_spike.wav",
+      "words": [
+        {
+          "word": "Look",
+          "offsetSec": 0.086,
+          "durationSec": 0.135
+        },
+        {
+          "word": "at",
+          "offsetSec": 0.221,
+          "durationSec": 0.061
+        },
+        {
+          "word": "that",
+          "offsetSec": 0.282,
+          "durationSec": 0.184
+        },
+        {
+          "word": "pattern",
+          "offsetSec": 0.466,
+          "durationSec": 0.355
+        },
+        {
+          "word": "Every",
+          "offsetSec": 1.226,
+          "durationSec": 0.221
+        },
+        {
+          "word": "single",
+          "offsetSec": 1.446,
+          "durationSec": 0.294
+        },
+        {
+          "word": "minute",
+          "offsetSec": 1.752,
+          "durationSec": 0.282
+        },
+        {
+          "word": "right",
+          "offsetSec": 2.512,
+          "durationSec": 0.368
+        },
+        {
+          "word": "on",
+          "offsetSec": 2.978,
+          "durationSec": 0.11
+        },
+        {
+          "word": "the",
+          "offsetSec": 3.1,
+          "durationSec": 0.074
+        },
+        {
+          "word": "zero-second",
+          "offsetSec": 3.186,
+          "durationSec": 0.625
+        },
+        {
+          "word": "mark",
+          "offsetSec": 3.824,
+          "durationSec": 0.355
+        },
+        {
+          "word": "database",
+          "offsetSec": 4.449,
+          "durationSec": 0.49
+        },
+        {
+          "word": "queries",
+          "offsetSec": 4.951,
+          "durationSec": 0.502
+        },
+        {
+          "word": "jump",
+          "offsetSec": 5.515,
+          "durationSec": 0.343
+        },
+        {
+          "word": "to",
+          "offsetSec": 6.078,
+          "durationSec": 0.11
+        },
+        {
+          "word": "fourteen",
+          "offsetSec": 6.189,
+          "durationSec": 0.576
+        },
+        {
+          "word": "hundred",
+          "offsetSec": 6.765,
+          "durationSec": 0.245
+        },
+        {
+          "word": "per",
+          "offsetSec": 7.01,
+          "durationSec": 0.123
+        },
+        {
+          "word": "second",
+          "offsetSec": 7.145,
+          "durationSec": 0.466
+        }
+      ],
+      "startSec": 54.097,
+      "endSec": 60.992,
+      "startFrame": 1623,
+      "durationFrames": 211
+    },
+    {
+      "id": "12_narrator_analogy",
+      "speaker": "narrator",
+      "source": "tts",
+      "durationSec": 16.76,
+      "text": "Here is why sixty seconds broke everything. Imagine twenty turnstiles outside a stadium. Normally ten fans arrive per minute and walk right through. Now imagine every ticket expires at midnight\u2014all two thousand fans sprint together, and every single gate jams shut.",
+      "file": "audio/12_narrator_analogy.wav",
+      "words": [
+        {
+          "word": "Here",
+          "offsetSec": 0.099,
+          "durationSec": 0.161
+        },
+        {
+          "word": "is",
+          "offsetSec": 0.334,
+          "durationSec": 0.099
+        },
+        {
+          "word": "why",
+          "offsetSec": 0.446,
+          "durationSec": 0.186
+        },
+        {
+          "word": "sixty",
+          "offsetSec": 0.644,
+          "durationSec": 0.396
+        },
+        {
+          "word": "seconds",
+          "offsetSec": 1.04,
+          "durationSec": 0.47
+        },
+        {
+          "word": "broke",
+          "offsetSec": 1.51,
+          "durationSec": 0.384
+        },
+        {
+          "word": "everything",
+          "offsetSec": 2.153,
+          "durationSec": 0.532
+        },
+        {
+          "word": "Imagine",
+          "offsetSec": 3.082,
+          "durationSec": 0.396
+        },
+        {
+          "word": "twenty",
+          "offsetSec": 3.478,
+          "durationSec": 0.334
+        },
+        {
+          "word": "turnstiles",
+          "offsetSec": 3.824,
+          "durationSec": 0.817
+        },
+        {
+          "word": "outside",
+          "offsetSec": 4.74,
+          "durationSec": 0.532
+        },
+        {
+          "word": "a",
+          "offsetSec": 5.272,
+          "durationSec": 0.037
+        },
+        {
+          "word": "stadium",
+          "offsetSec": 5.309,
+          "durationSec": 0.569
+        },
+        {
+          "word": "Normally",
+          "offsetSec": 6.275,
+          "durationSec": 0.371
+        },
+        {
+          "word": "ten",
+          "offsetSec": 6.658,
+          "durationSec": 0.322
+        },
+        {
+          "word": "fans",
+          "offsetSec": 6.98,
+          "durationSec": 0.384
+        },
+        {
+          "word": "arrive",
+          "offsetSec": 7.364,
+          "durationSec": 0.446
+        },
+        {
+          "word": "per",
+          "offsetSec": 7.809,
+          "durationSec": 0.161
+        },
+        {
+          "word": "minute",
+          "offsetSec": 7.97,
+          "durationSec": 0.408
+        },
+        {
+          "word": "and",
+          "offsetSec": 8.515,
+          "durationSec": 0.124
+        },
+        {
+          "word": "walk",
+          "offsetSec": 8.639,
+          "durationSec": 0.347
+        },
+        {
+          "word": "right",
+          "offsetSec": 8.998,
+          "durationSec": 0.198
+        },
+        {
+          "word": "through",
+          "offsetSec": 9.196,
+          "durationSec": 0.433
+        },
+        {
+          "word": "Now",
+          "offsetSec": 10.025,
+          "durationSec": 0.248
+        },
+        {
+          "word": "imagine",
+          "offsetSec": 10.347,
+          "durationSec": 0.52
+        },
+        {
+          "word": "every",
+          "offsetSec": 10.978,
+          "durationSec": 0.347
+        },
+        {
+          "word": "ticket",
+          "offsetSec": 11.337,
+          "durationSec": 0.285
+        },
+        {
+          "word": "expires",
+          "offsetSec": 11.621,
+          "durationSec": 0.569
+        },
+        {
+          "word": "at",
+          "offsetSec": 12.191,
+          "durationSec": 0.062
+        },
+        {
+          "word": "midnight",
+          "offsetSec": 12.252,
+          "durationSec": 0.532
+        },
+        {
+          "word": "all",
+          "offsetSec": 13.243,
+          "durationSec": 0.198
+        },
+        {
+          "word": "two",
+          "offsetSec": 13.453,
+          "durationSec": 0.173
+        },
+        {
+          "word": "thousand",
+          "offsetSec": 13.639,
+          "durationSec": 0.458
+        },
+        {
+          "word": "fans",
+          "offsetSec": 14.097,
+          "durationSec": 0.384
+        },
+        {
+          "word": "sprint",
+          "offsetSec": 14.493,
+          "durationSec": 0.285
+        },
+        {
+          "word": "together",
+          "offsetSec": 14.777,
+          "durationSec": 0.47
+        },
+        {
+          "word": "and",
+          "offsetSec": 15.631,
+          "durationSec": 0.198
+        },
+        {
+          "word": "every",
+          "offsetSec": 15.965,
+          "durationSec": 0.334
+        },
+        {
+          "word": "single",
+          "offsetSec": 16.312,
+          "durationSec": 0.433
+        },
+        {
+          "word": "gate",
+          "offsetSec": 16.745,
+          "durationSec": 0.235
+        },
+        {
+          "word": "jams",
+          "offsetSec": 16.98,
+          "durationSec": 0.408
+        },
+        {
+          "word": "shut",
+          "offsetSec": 17.389,
+          "durationSec": 0.52
+        }
+      ],
+      "startSec": 61.592,
+      "endSec": 78.352,
+      "startFrame": 1848,
+      "durationFrames": 507
+    },
+    {
+      "id": "13_narrator_stampede",
+      "speaker": "narrator",
+      "source": "tts",
+      "durationSec": 8.035,
+      "text": "That is a cache stampede. Every key expires at the exact same second, so thousands of requests miss Redis together and slam Postgres.",
+      "file": "audio/13_narrator_stampede.wav",
+      "words": [
+        {
+          "word": "That",
+          "offsetSec": 0.085,
+          "durationSec": 0.061
+        },
+        {
+          "word": "is",
+          "offsetSec": 0.146,
+          "durationSec": 0.073
+        },
+        {
+          "word": "a",
+          "offsetSec": 0.218,
+          "durationSec": 0.049
+        },
+        {
+          "word": "cache",
+          "offsetSec": 0.267,
+          "durationSec": 0.34
+        },
+        {
+          "word": "stampede",
+          "offsetSec": 0.607,
+          "durationSec": 0.558
+        },
+        {
+          "word": "Every",
+          "offsetSec": 1.566,
+          "durationSec": 0.279
+        },
+        {
+          "word": "key",
+          "offsetSec": 1.845,
+          "durationSec": 0.267
+        },
+        {
+          "word": "expires",
+          "offsetSec": 2.112,
+          "durationSec": 0.607
+        },
+        {
+          "word": "at",
+          "offsetSec": 2.718,
+          "durationSec": 0.061
+        },
+        {
+          "word": "the",
+          "offsetSec": 2.779,
+          "durationSec": 0.073
+        },
+        {
+          "word": "exact",
+          "offsetSec": 2.852,
+          "durationSec": 0.473
+        },
+        {
+          "word": "same",
+          "offsetSec": 3.337,
+          "durationSec": 0.364
+        },
+        {
+          "word": "second",
+          "offsetSec": 3.701,
+          "durationSec": 0.437
+        },
+        {
+          "word": "so",
+          "offsetSec": 4.527,
+          "durationSec": 0.158
+        },
+        {
+          "word": "thousands",
+          "offsetSec": 4.697,
+          "durationSec": 0.546
+        },
+        {
+          "word": "of",
+          "offsetSec": 5.243,
+          "durationSec": 0.061
+        },
+        {
+          "word": "requests",
+          "offsetSec": 5.303,
+          "durationSec": 0.546
+        },
+        {
+          "word": "miss",
+          "offsetSec": 5.849,
+          "durationSec": 0.328
+        },
+        {
+          "word": "Redis",
+          "offsetSec": 6.177,
+          "durationSec": 0.328
+        },
+        {
+          "word": "together",
+          "offsetSec": 6.505,
+          "durationSec": 0.51
+        },
+        {
+          "word": "and",
+          "offsetSec": 7.209,
+          "durationSec": 0.085
+        },
+        {
+          "word": "slam",
+          "offsetSec": 7.294,
+          "durationSec": 0.4
+        },
+        {
+          "word": "Postgres",
+          "offsetSec": 7.694,
+          "durationSec": 0.643
+        }
+      ],
+      "startSec": 78.802,
+      "endSec": 86.837,
+      "startFrame": 2364,
+      "durationFrames": 245
+    },
+    {
+      "id": "14_wojak_pool",
+      "speaker": "wojak",
+      "source": "tts",
+      "durationSec": 3.694,
+      "text": "Wait\u2014so all twenty database connections locked up at the same second?",
+      "file": "audio/14_wojak_pool.wav",
+      "words": [
+        {
+          "word": "Wait",
+          "offsetSec": 0.1,
+          "durationSec": 0.405
+        },
+        {
+          "word": "so",
+          "offsetSec": 0.683,
+          "durationSec": 0.155
+        },
+        {
+          "word": "all",
+          "offsetSec": 0.85,
+          "durationSec": 0.155
+        },
+        {
+          "word": "twenty",
+          "offsetSec": 1.017,
+          "durationSec": 0.298
+        },
+        {
+          "word": "database",
+          "offsetSec": 1.326,
+          "durationSec": 0.488
+        },
+        {
+          "word": "connections",
+          "offsetSec": 1.826,
+          "durationSec": 0.524
+        },
+        {
+          "word": "locked",
+          "offsetSec": 2.362,
+          "durationSec": 0.262
+        },
+        {
+          "word": "up",
+          "offsetSec": 2.636,
+          "durationSec": 0.155
+        },
+        {
+          "word": "at",
+          "offsetSec": 2.802,
+          "durationSec": 0.06
+        },
+        {
+          "word": "the",
+          "offsetSec": 2.874,
+          "durationSec": 0.071
+        },
+        {
+          "word": "same",
+          "offsetSec": 2.957,
+          "durationSec": 0.25
+        },
+        {
+          "word": "second",
+          "offsetSec": 3.219,
+          "durationSec": 0.548
+        }
+      ],
+      "startSec": 87.187,
+      "endSec": 90.881,
+      "startFrame": 2616,
+      "durationFrames": 115
+    },
+    {
+      "id": "15_narrator_fix",
+      "speaker": "narrator",
+      "source": "tts",
+      "durationSec": 5.347,
+      "text": "Yep. Add random jitter to the TTL, redeploy, and watch the connection pool drain clean.",
+      "file": "audio/15_narrator_fix.wav",
+      "words": [
+        {
+          "word": "Yep",
+          "offsetSec": 0.098,
+          "durationSec": 0.257
+        },
+        {
+          "word": "Add",
+          "offsetSec": 0.748,
+          "durationSec": 0.184
+        },
+        {
+          "word": "random",
+          "offsetSec": 0.931,
+          "durationSec": 0.38
+        },
+        {
+          "word": "jitter",
+          "offsetSec": 1.324,
+          "durationSec": 0.38
+        },
+        {
+          "word": "to",
+          "offsetSec": 1.703,
+          "durationSec": 0.086
+        },
+        {
+          "word": "the",
+          "offsetSec": 1.801,
+          "durationSec": 0.086
+        },
+        {
+          "word": "TTL",
+          "offsetSec": 1.887,
+          "durationSec": 0.674
+        },
+        {
+          "word": "redeploy",
+          "offsetSec": 2.843,
+          "durationSec": 0.711
+        },
+        {
+          "word": "and",
+          "offsetSec": 3.995,
+          "durationSec": 0.172
+        },
+        {
+          "word": "watch",
+          "offsetSec": 4.167,
+          "durationSec": 0.27
+        },
+        {
+          "word": "the",
+          "offsetSec": 4.436,
+          "durationSec": 0.098
         },
         {
           "word": "connection",
-          "offsetSec": 4.236,
+          "offsetSec": 4.547,
           "durationSec": 0.417
         },
         {
           "word": "pool",
-          "offsetSec": 4.664,
-          "durationSec": 0.208
+          "offsetSec": 4.963,
+          "durationSec": 0.233
         },
         {
           "word": "drain",
-          "offsetSec": 4.873,
-          "durationSec": 0.289
+          "offsetSec": 5.196,
+          "durationSec": 0.306
         },
         {
           "word": "clean",
-          "offsetSec": 5.174,
-          "durationSec": 0.324
+          "offsetSec": 5.502,
+          "durationSec": 0.343
         }
-      ]
+      ],
+      "startSec": 91.281,
+      "endSec": 96.628,
+      "startFrame": 2738,
+      "durationFrames": 164
     },
     {
-      "id": "11_narrator_end",
+      "id": "16_narrator_end",
       "speaker": "narrator",
-      "startSec": 54.4,
-      "durationSec": 2.597,
-      "endSec": 56.997,
+      "source": "tts",
+      "durationSec": 2.582,
       "text": "Three oh four AM. Incident resolved.",
-      "file": "audio/11_narrator_end.wav",
+      "file": "audio/16_narrator_end.wav",
       "words": [
         {
           "word": "Three",
-          "offsetSec": 0.138,
-          "durationSec": 0.2
+          "offsetSec": 0.129,
+          "durationSec": 0.245
         },
         {
           "word": "oh",
-          "offsetSec": 0.35,
-          "durationSec": 0.1
+          "offsetSec": 0.49,
+          "durationSec": 0.116
         },
         {
           "word": "four",
-          "offsetSec": 0.463,
-          "durationSec": 0.263
+          "offsetSec": 0.606,
+          "durationSec": 0.374
         },
         {
           "word": "AM",
-          "offsetSec": 0.738,
-          "durationSec": 0.338
+          "offsetSec": 0.979,
+          "durationSec": 0.374
         },
         {
           "word": "Incident",
-          "offsetSec": 1.475,
-          "durationSec": 0.4
+          "offsetSec": 1.765,
+          "durationSec": 0.361
         },
         {
           "word": "resolved",
-          "offsetSec": 1.887,
-          "durationSec": 0.588
+          "offsetSec": 2.139,
+          "durationSec": 0.619
         }
-      ]
+      ],
+      "startSec": 98.828,
+      "endSec": 101.41,
+      "startFrame": 2965,
+      "durationFrames": 81
     }
   ]
 }
